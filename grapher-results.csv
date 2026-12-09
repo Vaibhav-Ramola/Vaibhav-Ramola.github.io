@@ -1,0 +1,8 @@
+configuration,perfect_recall_at_10_percent,source
+Hybrid baseline,27.27,Previously reported development-set result (rounded)
+Original GCS / raw,27.89,Previously reported development-set result (rounded)
+Filtered GCS / raw,29.04,Previously reported development-set result (rounded)
+Filtered PPR / z-softmax,31.07,Previously reported development-set result (rounded)
+Filtered GCS / z-softmax + floor,33.02,Previously reported development-set result (rounded)
+IDF GCS / softmax / no floor,33.06,Previously reported development-set result (rounded)
+Filtered GCS / z-softmax / no floor,33.14,Previously reported development-set result (rounded)

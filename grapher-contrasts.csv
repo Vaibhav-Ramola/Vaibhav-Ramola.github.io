@@ -1,0 +1,4 @@
+contrast,estimate_pp,ci95_low_pp,ci95_high_pp
+Seed effect: filtered GCS,3.9719,2.772,5.1717
+Filtering effect: z-softmax GCS,1.61,0.83,2.4
+Remove floor: filtered z-softmax,0.124,-0.4551,0.7034
