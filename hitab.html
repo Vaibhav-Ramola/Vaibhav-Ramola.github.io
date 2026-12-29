@@ -1,4 +1,4 @@
-<!doctype html><html lang="en" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="On HiTab, question conditioning gained 18 correct answers with Qwen2.5 7B and lost 23 with Llama 3.1 8B. A paired study by Vaibhav Ramola."><meta name="theme-color" content="#11151e"><title>HiTab · Qwen and Llama | Vaibhav Ramola</title><script>try{const t=localStorage.getItem('vr-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;else if(matchMedia('(prefers-color-scheme: light)').matches)document.documentElement.dataset.theme='light'}catch{}</script><style>
+<!doctype html><html lang="en" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="I compared a fixed summary for each table with a summary guided by the question. On HiTab, Qwen got 18 more answers right and Llama got 23 fewer."><meta name="theme-color" content="#11151e"><title>HiTab · Qwen and Llama | Vaibhav Ramola</title><script>try{const t=localStorage.getItem('vr-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;else if(matchMedia('(prefers-color-scheme: light)').matches)document.documentElement.dataset.theme='light'}catch{}</script><style>
 :root{color-scheme:dark;--bg:#11151e;--surface:#171d29;--surface2:#202836;--ink:#f0f1e9;--muted:#aab5c7;--line:#344052;--accent:#c7ff73;--accentInk:#18210e;--blue:#a6b9ff;--grid:rgba(158,176,215,.075);--mono:ui-monospace,SFMono-Regular,Consolas,'Liberation Mono',monospace;--sans:system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}
 html[data-theme=light]{color-scheme:light;--bg:#f5f5ed;--surface:#fffef8;--surface2:#e9ebdf;--ink:#1b2534;--muted:#505d6d;--line:#c6cbd0;--accent:#365a14;--accentInk:#fff;--blue:#304ab8;--grid:rgba(43,65,99,.065)}
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--sans)}a{color:inherit;text-underline-offset:4px}button{font:inherit;cursor:pointer}a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:5px}.wrap{width:min(1200px,calc(100% - 72px));margin:auto}.skip{position:absolute;left:-9999px}.skip:focus{left:12px;top:12px;background:var(--surface);padding:12px;z-index:50}.top{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);z-index:20}.nav{min-height:76px;display:flex;justify-content:space-between;align-items:center;gap:20px}.brand{display:flex;align-items:center;gap:12px;text-decoration:none;font-weight:700;letter-spacing:-.025em}.monogram{width:38px;height:38px;display:grid;place-items:center;background:var(--accent);color:var(--accentInk);font:700 15px var(--mono);border-radius:4px}.navlinks{display:flex;gap:25px;align-items:center}.navlinks a{font:13px var(--mono);color:var(--muted);text-decoration:none}.navlinks a:hover{color:var(--accent)}.theme{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:4px;min-width:42px;height:36px;font:18px var(--mono)}.btn{display:inline-flex;gap:12px;align-items:center;padding:11px 17px;border:1px solid var(--line);border-radius:4px;text-decoration:none;font:600 13px var(--mono);background:var(--surface)}.btn:hover{border-color:var(--accent)}.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accentInk)}.footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:24px 0;border-top:1px solid var(--line);color:var(--muted);font:12px var(--mono)}.footer a{color:var(--accent)}
@@ -38,7 +38,7 @@ strong{color:var(--ink)}
 .answer-scores>div{display:flex;flex-direction:column;gap:5px}
 .answer-scores .enhanced{text-align:right}
 .answer-scores span,.result p,.plot p,.paired-wrap p,figcaption,.small{font-size:14px;color:var(--muted)}
-.answer-scores .metric-label{font-size:11px;letter-spacing:.015em;line-height:1.4}
+.answer-scores .metric-label{font:600 14px/1.35 var(--sans);letter-spacing:0;text-transform:none;text-wrap:balance}.answer-scores>div{align-self:stretch}.answer-scores strong{margin-top:auto}
 .answer-scores strong{font:600 clamp(26px,3.5vw,40px)/1.15 var(--mono);letter-spacing:-.05em}
 .answer-scores .arrow{font-size:24px}
 .result p{margin:13px 0 0}
@@ -111,7 +111,7 @@ html{scroll-padding-top:124px}.wrap{width:calc(100% - 32px)}
 h1{font-size:clamp(33px,8.6vw,48px)}.report-nav{gap:12px 17px}
 .report-nav a,.eyebrow{font-size:11px}.result header h3{font-size:16px}.report-section .small{font-size:13px}
 .answer-scores strong{font-size:clamp(25px,7.5vw,34px)}
-.answer-scores .metric-label{font-size:10px}
+.answer-scores .metric-label{font-size:12px}
 .pair-axis .keys{grid-column:1/-1;padding-inline:3px}.pair-axis:after{display:none}
 .outcomes{grid-template-columns:1fr auto;gap:0;margin-top:10px}
 .outcomes .pair-bars{grid-column:1/-1;grid-row:2}
@@ -120,165 +120,276 @@ h1{font-size:clamp(33px,8.6vw,48px)}.report-nav{gap:12px 17px}
 .footer{flex-wrap:wrap}.ci-row .ci-label{overflow-wrap:anywhere}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.report-nav{column-gap:21px}
+.report-hero .lead{max-width:72ch}
+.report-section details>summary{line-height:1.5}
+.report-section summary+div{margin-top:14px}
+.report-section thead th{white-space:normal;min-width:95px}
+.report-section thead th:first-child{min-width:142px}
+.result .answer-scores{align-items:end}
+.answer-scores .arrow{align-self:center}
+.answer-scores .metric-label{color:var(--ink)}
+.example{border-block:1px solid var(--line);margin:22px 0 0;padding:20px 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:32px}
+.example fieldset{border:0;min-width:0;margin:0;padding:0}
+.example legend{padding:0;font-size:18px;font-weight:650;letter-spacing:-.025em;margin-bottom:12px}
+.example label{display:flex;align-items:center;gap:9px;cursor:pointer;padding:8px 0;font-size:15px}
+.example input{accent-color:var(--accent);width:17px;height:17px;margin:0}
+.example p{margin:12px 0 0;font-size:15px}
+.example table{table-layout:fixed;background:var(--surface)}
+.example th,.example td{font:500 14px/1.4 var(--sans);padding:10px 3px;text-align:center;min-width:0!important;white-space:normal;vertical-align:middle}
+.example thead tr:first-child th{font-weight:650}
+.example th+th,.example td{border-left:1px solid var(--line)}
+.example tbody td{font:600 17px/1.35 var(--mono)}
+.example:has(#league:checked) .league,.example:has(#cup:checked) .cup{background:var(--accent);color:var(--accentInk);font-weight:700}
+.example:has(#league:checked) .cup-answer,.example:has(#cup:checked) .league-answer{display:none}
+.example input:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.example .example-caption{font:12px/1.5 var(--mono);color:var(--muted);margin:0 0 9px}
+@media(max-width:780px){.example{grid-template-columns:1fr;gap:16px}.example label{padding:10px 0}}
+@media(max-width:600px){.example th,.example td{font-size:clamp(11px,3.4vw,14px)}.result header b{font-size:14px}}
 </style></head><body>
 <a class="skip" href="#main">Skip to content</a><header class="top"><nav class="wrap nav" aria-label="Main navigation"><a class="brand" href="index.html"><span class="monogram" aria-hidden="true">VR</span>Vaibhav Ramola</a><div class="navlinks"><a href="index.html#research">← Research</a><a href="#results">Results</a><a href="#limitations">Limitations</a></div><button id="theme" class="theme" type="button" aria-label="Toggle theme">◐</button></nav></header>
 <main id="main" class="wrap report-wrap">
 
+
 <header class="report-hero">
   <div class="eyebrow"><span class="dot"></span>HiTab · Independent research · December 2026</div>
-  <h1>Does question conditioning improve hierarchical table QA?</h1>
-  <p class="lead">I extended H²Table to let each question guide how the model encodes a table. On the same 1,671 development questions, Qwen gained 18 correct answers and Llama lost 23.</p>
+  <h1>Should a table summary change with the question?</h1>
+  <p class="lead">I tried two ways to help AI models read complex tables. When I let the question guide which parts of a table to emphasize, Qwen got <strong>18 more answers right</strong> and Llama got <strong>23 fewer</strong>.</p>
   <div class="actions"><a class="btn primary" href="#results">Compare results ↓</a><a class="btn" href="hitab-results.csv" download>Download results CSV ↓</a></div>
 </header>
-<nav class="report-nav" aria-label="Report contents"><a href="#results">Accuracy</a><a href="#audit">Confidence intervals</a><a href="#slices">Subgroups</a><a href="#method">Method</a><a href="#pilots">Llama pilots</a><a href="#limitations">Limitations</a></nav>
+<nav class="report-nav" aria-label="Report contents"><a href="#results">Results</a><a href="#example">Example</a><a href="#slices">Table types</a><a href="#audit">How certain?</a><a href="#method">Method</a><a href="#pilots">Earlier experiments</a><a href="#limitations">Limitations</a></nav>
 
 <section id="results" class="report-section">
-  <span class="section-label">540 tables · HiTab development set</span>
-  <h2>Accuracy moved in opposite directions</h2>
-  <p id="question">Both versions read the table and question. <strong>T2</strong> builds a short summary of the table’s structure from the table alone. <strong>T4</strong> also uses the question to give more attention to relevant headers and cells while building that summary.</p>
+  <span class="section-label">HiTab · 1,671 questions about 540 tables</span>
+  <h2>What I compared</h2>
+  <p id="question">In both versions, the model saw the table and the question. I changed how I built the extra summary that links each value to its row and column headings.</p>
+  <p>A <strong>fixed summary</strong> stays the same for every question about a table.</p>
+  <p>A <strong>question-guided summary</strong> gives more weight to headings and cells that match what the question asks about.</p>
   <div class="answer-grid"><article class="result qwen">
-    <header><h3>Qwen2.5 7B Instruct</h3><b>+1.08 pp</b></header>
+    <header><h3>Qwen2.5 7B Instruct</h3><b>+1.08 points</b></header>
     <div class="answer-scores">
-      <div><span class="metric-label">T2 · Table only</span><strong>71.81%</strong><span>1,200 correct</span></div>
+      <div><span class="metric-label">Fixed summary</span><strong>71.81%</strong><span>1,200 correct</span></div>
       <span class="arrow" aria-hidden="true">→</span>
-      <div class="enhanced"><span class="metric-label">T4 · Question bias</span><strong>72.89%</strong><span>1,218 correct</span></div>
+      <div class="enhanced"><span class="metric-label">Question-guided summary</span><strong>72.89%</strong><span>1,218 correct</span></div>
     </div>
-    <p>T4 answered <strong>18 more</strong> questions correctly.</p>
+    <p>With the question-guided summary, the model answered <strong>18 more</strong> questions correctly.</p>
   </article><article class="result llama">
-    <header><h3>Llama 3.1 8B Instruct</h3><b>−1.38 pp</b></header>
+    <header><h3>Llama 3.1 8B Instruct</h3><b>−1.38 points</b></header>
     <div class="answer-scores">
-      <div><span class="metric-label">T2 · Table only</span><strong>76.96%</strong><span>1,286 correct</span></div>
+      <div><span class="metric-label">Fixed summary</span><strong>76.96%</strong><span>1,286 correct</span></div>
       <span class="arrow" aria-hidden="true">→</span>
-      <div class="enhanced"><span class="metric-label">T4 · Question bias</span><strong>75.58%</strong><span>1,263 correct</span></div>
+      <div class="enhanced"><span class="metric-label">Question-guided summary</span><strong>75.58%</strong><span>1,263 correct</span></div>
     </div>
-    <p>T4 answered <strong>23 fewer</strong> questions correctly.</p>
+    <p>With the question-guided summary, the model answered <strong>23 fewer</strong> questions correctly.</p>
   </article></div>
-  <p class="small">Accuracy uses the same local scoring rules for all four runs. Changes are T4 minus T2 in percentage points (pp). Llama T2 had the highest accuracy overall.</p>
+  <p class="small">I scored all four runs on the same questions. Each percentage shows the share of questions the model answered correctly. The change is in percentage points. Llama with a fixed summary had the highest score overall.</p>
   <figure class="paired-wrap">
-    <h3>Which answers changed?</h3>
-    <p>A loss means only T2 was correct. A win means only T4 was correct.</p>
-    <div aria-hidden="true" class="pair-axis"><div class="keys"><span>← T4 losses</span><span>T4 wins →</span></div></div>
+    <h3>Which questions did each version get right?</h3>
+    <p>On 45 questions, the question-guided summary helped Qwen get an answer right that it had missed. On 27 others, Qwen went from right to wrong. That left it with 18 more correct answers overall.</p>
+    <div aria-hidden="true" class="pair-axis"><div class="keys"><span>← Right to wrong</span><span>Wrong to right →</span></div></div>
     <div class="outcomes"><strong>Qwen</strong>
-    <div class="pair-bars" role="img" aria-label="27 losses and 45 wins for T4">
+    <div class="pair-bars" role="img" aria-label="With the question-guided summary, 27 answers went from right to wrong and 45 from wrong to right.">
       <div class="lost">27<i style="width:38.5714%"></i></div>
       <div class="gained"><i style="width:64.2857%"></i>45</div>
     </div><b>+18</b></div>
     <div class="outcomes"><strong>Llama</strong>
-    <div class="pair-bars" role="img" aria-label="55 losses and 32 wins for T4">
+    <div class="pair-bars" role="img" aria-label="With the question-guided summary, 55 answers went from right to wrong and 32 from wrong to right.">
       <div class="lost">55<i style="width:78.5714%"></i></div>
       <div class="gained"><i style="width:45.7143%"></i>32</div>
     </div><b>−23</b></div>
-    <figcaption>Qwen changed its response on 189 questions, and correctness changed on 72. For Llama, those counts were 203 and 87.</figcaption>
+    <figcaption>Qwen changed what it wrote 189 times, but only 72 changes affected its score. Llama changed 203 responses, and 87 of those changes affected its score.</figcaption>
   </figure>
 </section>
 
-<section id="audit" class="report-section">
-  <h2>How strong is the evidence?</h2>
-  <p>The effect of question conditioning was <strong>2.45 percentage points higher for Qwen</strong> than for Llama. I calculated this interaction from the unrounded counts, using Qwen’s gain of 18 answers and Llama’s loss of 23.</p>
-  <figure class="plot">
-    <h3>Change in accuracy and 95% confidence intervals</h3>
-    <p>Each circle marks the effect within one model. The diamond marks the difference between effects. All three use the same scale in percentage points.</p>
-    <div class="ci-row qwen"><div class="ci-label">Qwen · T4 − T2</div>
-    <div class="interval" aria-hidden="true" style="--lo:37.50000%;--mid:50.96499%;--hi:65.22125%"><span class="range"></span><span class="estimate"></span></div>
-    <div class="ci-readout"><b class="delta-text">+1.08 pp</b><span>[0.00, +2.22]</span></div>
+
+<section id="example" class="report-section">
+  <h2>Which “Goals” column matters?</h2>
+  <p>A football table can have two columns called “Goals”. One sits under “League” and the other under “Cup”. You need both headings to know which number to use.</p>
+  <div class="example">
+    <fieldset>
+      <legend>Try changing the question</legend>
+      <label><input id="league" name="match" type="radio" checked>How many league goals did Mira score?</label>
+      <label><input id="cup" name="match" type="radio">How many cup goals did Mira score?</label>
+      <div aria-live="polite" aria-atomic="true">
+        <p class="league-answer">Follow <strong>League → Goals</strong> to find <strong>12</strong>.</p>
+        <p class="cup-answer">Follow <strong>Cup → Goals</strong> to find <strong>4</strong>.</p>
+      </div>
+    </fieldset>
+    <div>
+      <p class="example-caption">Illustration with made-up scores</p>
+      <table aria-label="Mira’s goals and assists by competition">
+        <colgroup span="1"></colgroup><colgroup span="2"></colgroup><colgroup span="2"></colgroup>
+        <thead>
+          <tr><th scope="col" rowspan="2">Player</th><th scope="colgroup" class="league" colspan="2">League</th><th scope="colgroup" class="cup" colspan="2">Cup</th></tr>
+          <tr><th scope="col" class="league">Goals</th><th scope="col">Assists</th><th scope="col" class="cup">Goals</th><th scope="col">Assists</th></tr>
+        </thead>
+        <tbody><tr><th scope="row">Mira</th><td class="league">12</td><td>6</td><td class="cup">4</td><td>2</td></tr></tbody>
+      </table>
+    </div>
   </div>
-    <div class="ci-row llama"><div class="ci-label">Llama · T4 − T2</div>
-    <div class="interval" aria-hidden="true" style="--lo:5.06875%;--mid:20.29473%;--hi:35.88625%"><span class="range"></span><span class="estimate"></span></div>
-    <div class="ci-readout"><b class="delta-text">−1.38 pp</b><span>[−2.59, −0.13]</span></div>
-  </div>
-    <div class="ci-row cross"><div class="ci-label">Qwen − Llama interaction</div>
-    <div class="interval" aria-hidden="true" style="--lo:45.07576%;--mid:68.17026%;--hi:92.09960%"><span class="range"></span><span class="estimate"></span></div>
-    <div class="ci-readout"><b class="delta-text">+2.45 pp</b><span>[+0.61, +4.37]</span></div>
-  </div>
-    <div class="axis" aria-hidden="true"><div class="scale"><span style="left:0.0%">−3</span><span style="left:12.5%">−2</span><span style="left:25.0%">−1</span><span style="left:37.5%">0</span><span style="left:50.0%">+1</span><span style="left:62.5%">+2</span><span style="left:75.0%">+3</span><span style="left:87.5%">+4</span><span style="left:100.0%">+5</span></div></div>
-    <figcaption>The vertical reference line marks zero. The interaction interval runs from +0.61 to +4.37 pp. Qwen’s interval reaches zero, so the evidence for a gain on Qwen alone remains inconclusive.</figcaption>
-  </figure>
-  <p>Each question carries equal weight. Because questions about one table can be related, I resampled whole tables and kept their questions together. I used 5,000 bootstrap draws for each model and 20,000 for the interaction, all with seed 42. Each interaction draw used the same sampled tables for all four checkpoints.</p>
-  <details>
-    <summary>Paired outcomes and robustness checks</summary>
-    <p>Giving every table equal weight produces intervals that include zero for both models. Removing any one table preserves each model’s direction. The two-sided sign-flip test swaps T2 and T4 within tables under the null hypothesis that the two conditions are exchangeable.</p>
-    <div class="table-scroll" tabindex="0" role="region" aria-label="Paired outcomes and robustness"><table><thead><tr><th scope="col">Measure</th><th scope="col">Qwen</th><th scope="col">Llama</th></tr></thead><tbody>
-<tr><th scope="row">T4 wins / losses</th><td>45 / 27</td><td>32 / 55</td></tr>
-<tr><th scope="row">Both correct</th><td>1,173</td><td>1,231</td></tr>
-<tr><th scope="row">Both incorrect</th><td>426</td><td>353</td></tr>
-<tr><th scope="row">Raw outputs changed</th><td>189</td><td>203</td></tr>
-<tr><th scope="row">Correctness changed</th><td>72</td><td>87</td></tr>
-<tr><th scope="row">Tables favoring T4 / T2 / tied</th><td>34 / 23 / 483</td><td>25 / 44 / 471</td></tr>
-<tr><th scope="row">Table sign-flip p-value</th><td>0.0820</td><td>0.0372</td></tr>
-<tr><th scope="row">Equal table weight</th><td>+0.98 pp</td><td>−0.82 pp</td></tr>
-<tr><th scope="row">Equal-weight 95% CI (pp)</th><td>[−0.25, +2.21]</td><td>[−2.40, +0.75]</td></tr>
-<tr><th scope="row">Leave-one-table-out range (pp)</th><td>+0.85 to +1.22</td><td>−1.56 to −1.14</td></tr></tbody></table></div>
-    <p class="small">A table ties when T2 and T4 answer the same number of its questions correctly, even if they get different questions right.</p>
-  </details>
+  <p style="margin-top:18px">The original <a href="https://aclanthology.org/2026.emnlp-main.325/">H²Table paper</a> connects each value to its headings and builds one summary for the table. I wanted to see whether giving the relevant headings more weight would help a model pick the right column. The colored cells show where I wanted the model to focus.</p>
 </section>
 
 <section id="slices" class="report-section">
-  <h2>Where did the difference appear?</h2>
-  <p>On tables with several questions, Qwen gained 17 correct answers and Llama lost 24. That accounts for the entire 41-answer difference between changes. On single-question tables, each model gained one.</p>
-  <div class="table-scroll" tabindex="0" role="region" aria-label="Paired accuracy changes by table type and depth"><table><thead><tr><th scope="col">Table group</th><th scope="col">Questions</th><th scope="col">Tables</th><th scope="col">Qwen (W/L)</th><th scope="col">Llama (W/L)</th><th scope="col">Interaction</th></tr></thead><tbody>
-<tr><th scope="row">Multiple questions / table</th><td>1,365</td><td>234</td><td>+1.25 (40/23)</td><td>−1.76 (24/48)</td><td>+3.00</td></tr>
-<tr><th scope="row">One question / table</th><td>306</td><td>306</td><td>+0.33 (5/4)</td><td>+0.33 (8/7)</td><td>0.00</td></tr>
-<tr><th scope="row">Depth 1</th><td>24</td><td>7</td><td>0.00 (0/0)</td><td>+12.50 (3/0)</td><td>−12.50</td></tr>
-<tr><th scope="row">Depth 2</th><td>660</td><td>305</td><td>0.00 (13/13)</td><td>−0.15 (12/13)</td><td>+0.15</td></tr>
-<tr><th scope="row">Depth 3</th><td>935</td><td>204</td><td>+2.03 (32/13)</td><td>−2.57 (16/40)</td><td>+4.60</td></tr>
-<tr><th scope="row">Depth 4</th><td>52</td><td>24</td><td>−1.92 (0/1)</td><td>−1.92 (1/2)</td><td>0.00</td></tr></tbody></table></div>
-  <p class="small">The values are percentage-point changes. Parentheses give T4 wins and losses. Depth counts the longest header path from the root. I calculated each interaction from the counts in that row.</p>
-  <p>Depth-three tables accounted for a difference of 43 correct answers. The other depths offset two. The depth and question-count groups overlap, so their contributions cannot be added. These subgroup findings are exploratory. Only seven tables contributed to the depth-one result.</p>
+  <h2>Tables with several questions made the difference</h2>
+  <p>For tables with just one question, the question-guided summary gave each model one extra correct answer. For tables with several questions, <strong>Qwen gained 17 correct answers and Llama lost 24</strong>.</p>
+  <p>That leaves me wondering whether different questions really need different summaries, or whether those tables are harder for other reasons.</p>
   <details>
-    <summary>Input length and answer parsing</summary>
-    <p>Each model’s tokenizer determines which questions fall in each length group. A description longer than 1,024 tokens can still fit within the evaluation budget.</p>
-    <div class="table-scroll" tabindex="0" role="region" aria-label="Within-model checks by grid length and parse success"><table><thead><tr><th scope="col">Group</th><th scope="col">Qwen questions</th><th scope="col">Qwen Δ (pp)</th><th scope="col">Llama questions</th><th scope="col">Llama Δ (pp)</th></tr></thead><tbody>
-<tr><th scope="row">Grid ≤ 1,024 tokens</th><td>1,211</td><td>+1.24</td><td>1,382</td><td>−1.52</td></tr>
-<tr><th scope="row">Grid &gt; 1,024 tokens</th><td>460</td><td>+0.65</td><td>289</td><td>−0.69</td></tr>
-<tr><th scope="row">Both answers parsed</th><td>1,671</td><td>+1.08</td><td>1,664</td><td>−1.32</td></tr></tbody></table></div>
+    <summary>See the scores by number of questions and heading levels</summary>
+    <p>I grouped the tables in two ways. First I counted the questions about each table. Then I counted the levels in its longest chain of headings. In the football example, “League → Goals” has two levels.</p>
+    <p>Each model’s column shows the change in accuracy in percentage points. The counts in parentheses show how many answers went from wrong to right, then from right to wrong. The last column subtracts Llama’s change from Qwen’s using the exact counts.</p>
+  <div class="table-scroll" tabindex="0" role="region" aria-label="How accuracy changed by table type and number of heading levels"><table><thead><tr><th scope="col">Table group</th><th scope="col">Questions</th><th scope="col">Tables</th><th scope="col">Qwen</th><th scope="col">Llama</th><th scope="col">Difference in changes</th></tr></thead><tbody>
+<tr><th scope="row">Several questions per table</th><td>1,365</td><td>234</td><td>+1.25 (40/23)</td><td>−1.76 (24/48)</td><td>+3.00</td></tr>
+<tr><th scope="row">One question per table</th><td>306</td><td>306</td><td>+0.33 (5/4)</td><td>+0.33 (8/7)</td><td>0.00</td></tr>
+<tr><th scope="row">1 heading level</th><td>24</td><td>7</td><td>0.00 (0/0)</td><td>+12.50 (3/0)</td><td>−12.50</td></tr>
+<tr><th scope="row">2 heading levels</th><td>660</td><td>305</td><td>0.00 (13/13)</td><td>−0.15 (12/13)</td><td>+0.15</td></tr>
+<tr><th scope="row">3 heading levels</th><td>935</td><td>204</td><td>+2.03 (32/13)</td><td>−2.57 (16/40)</td><td>+4.60</td></tr>
+<tr><th scope="row">4 heading levels</th><td>52</td><td>24</td><td>−1.92 (0/1)</td><td>−1.92 (1/2)</td><td>0.00</td></tr></tbody></table></div>
+    <p class="small">Tables with three heading levels accounted for a gap of 43 correct answers. The other levels reduced the gap to 41. Each table appears in both groupings, so adding the two sets of rows would count it twice. These results are clues for further experiments. Only seven tables had a single heading level.</p>
+  </details>
+  <details>
+    <summary>Did the length of the table or the answer format matter?</summary>
+    <p>Models split text into small pieces called tokens. Qwen and Llama split text differently, so the same table can fall into different length groups. I also checked what happened when I counted only questions where both answers were in a format my scoring program could read.</p>
+    <p>Changes are in percentage points when switching from fixed to question-guided summaries.</p>
+    <div class="table-scroll" tabindex="0" role="region" aria-label="Changes by table length and answer format"><table><thead><tr><th scope="col">Group</th><th scope="col">Qwen questions</th><th scope="col">Qwen change</th><th scope="col">Llama questions</th><th scope="col">Llama change</th></tr></thead><tbody>
+<tr><th scope="row">Table up to 1,024 tokens</th><td>1,211</td><td>+1.24</td><td>1,382</td><td>−1.52</td></tr>
+<tr><th scope="row">Table over 1,024 tokens</th><td>460</td><td>+0.65</td><td>289</td><td>−0.69</td></tr>
+<tr><th scope="row">Both answers readable</th><td>1,671</td><td>+1.08</td><td>1,664</td><td>−1.32</td></tr></tbody></table></div>
   </details>
 </section>
+
+
+<section id="audit" class="report-section">
+  <h2>Would the result hold on other tables?</h2>
+  <p>Qwen’s small gain is still uncertain. Its 95% confidence interval starts at zero, so a result with no improvement is plausible. Llama’s accuracy fell in this experiment, and its entire interval sits below zero.</p>
+  <p>The clearest finding is that the two models responded differently. The changes were <strong>2.45 percentage points apart</strong>. I used the exact counts to calculate that gap. Qwen gained 18 correct answers while Llama lost 23, a difference of 41 out of 1,671.</p>
+  <figure class="plot">
+    <h3>Change in accuracy with a question-guided summary</h3>
+    <p>Each dot marks a model’s change in percentage points. The diamond shows the gap between the two changes. The lines show the 95% confidence intervals. Zero means no change for a model or no gap between the changes.</p>
+    <div class="ci-row qwen"><div class="ci-label">Qwen</div>
+    <div class="interval" aria-hidden="true" style="--lo:37.50000%;--mid:50.96499%;--hi:65.22125%"><span class="range"></span><span class="estimate"></span></div>
+    <div class="ci-readout"><b class="delta-text">+1.08 points</b><span>[0.00, +2.22]</span></div>
+  </div>
+    <div class="ci-row llama"><div class="ci-label">Llama</div>
+    <div class="interval" aria-hidden="true" style="--lo:5.06875%;--mid:20.29473%;--hi:35.88625%"><span class="range"></span><span class="estimate"></span></div>
+    <div class="ci-readout"><b class="delta-text">−1.38 points</b><span>[−2.59, −0.13]</span></div>
+  </div>
+    <div class="ci-row cross"><div class="ci-label">Gap between changes</div>
+    <div class="interval" aria-hidden="true" style="--lo:45.07576%;--mid:68.17026%;--hi:92.09960%"><span class="range"></span><span class="estimate"></span></div>
+    <div class="ci-readout"><b class="delta-text">+2.45 points</b><span>[+0.61, +4.37]</span></div>
+  </div>
+    <div class="axis" aria-hidden="true"><div class="scale"><span style="left:0.0%">−3</span><span style="left:12.5%">−2</span><span style="left:25.0%">−1</span><span style="left:37.5%">0</span><span style="left:50.0%">+1</span><span style="left:62.5%">+2</span><span style="left:75.0%">+3</span><span style="left:87.5%">+4</span><span style="left:100.0%">+5</span></div></div>
+    <figcaption>The 95% confidence interval for the gap runs from +0.61 to +4.37 percentage points. The range stays above zero even though Qwen’s own interval reaches zero.</figcaption>
+  </figure>
+  <p>I asked how much the scores might change if I picked a different mix of tables. I repeatedly drew from the 540 tables, allowing repeats. Each time I kept all the questions about a table together. The intervals reflect that variation. I trained each version only once, so they can’t tell us how scores would change if I trained the models again.</p>
+  <details>
+    <summary>How I checked the results</summary>
+    <p>For each model I drew 5,000 samples of tables. For the gap I drew 20,000, using the same tables for all four runs each time. This method is called a bootstrap. I used random seed 42 so I could repeat the sampling.</p>
+    <p>I normally give each question equal weight. If I give each table equal weight instead, both models’ intervals include zero. I also removed one table at a time. No single table reversed the direction of either change.</p>
+    <p>For a second check, I randomly swapped the two summaries’ scores for whole tables. The p-value estimates how often a gap at least as large in either direction would appear if the two summaries were interchangeable.</p>
+    <div class="table-scroll" tabindex="0" role="region" aria-label="How often the summaries agreed and how stable the results were"><table><thead><tr><th scope="col">Measure</th><th scope="col">Qwen</th><th scope="col">Llama</th></tr></thead><tbody>
+<tr><th scope="row">Wrong to right / right to wrong</th><td>45 / 27</td><td>32 / 55</td></tr>
+<tr><th scope="row">Both summaries gave a correct answer</th><td>1,173</td><td>1,231</td></tr>
+<tr><th scope="row">Both summaries gave a wrong answer</th><td>426</td><td>353</td></tr>
+<tr><th scope="row">Responses that changed</th><td>189</td><td>203</td></tr>
+<tr><th scope="row">Responses whose score changed</th><td>72</td><td>87</td></tr>
+<tr><th scope="row">Tables where the question-guided summary did better / worse / tied</th><td>34 / 23 / 483</td><td>25 / 44 / 471</td></tr>
+<tr><th scope="row">Table swap test (p-value)</th><td>0.0820</td><td>0.0372</td></tr>
+<tr><th scope="row">Change with equal weight per table</th><td>+0.98 points</td><td>−0.82 points</td></tr>
+<tr><th scope="row">95% confidence interval with equal table weights (points)</th><td>[−0.25, +2.21]</td><td>[−2.40, +0.75]</td></tr>
+<tr><th scope="row">Range after removing one table at a time (points)</th><td>+0.85 to +1.22</td><td>−1.56 to −1.14</td></tr></tbody></table></div>
+    <p class="small">A tie means the model got the same number of answers right for a table with either summary. It may have answered different questions correctly.</p>
+  </details>
+</section>
+
 
 <section id="method" class="report-section">
-  <h2>How the experiment worked</h2>
-  <p>Consider a table with revenue and cost columns. Under T2, a question about revenue and a question about costs receive the same structural summary. Under T4, each question can change which headers and cells contribute most to the summary.</p>
-  <h3>From table structure to a learned prefix</h3>
-  <ol>
-    <li>I connected each body cell to its annotated row and column headers. A frozen RoBERTa encoder embedded each unique label into 1,024 dimensions.</li>
-    <li>Two H²Table graph layers passed information from cells to headers, up and down the header trees, and back to cells.</li>
-    <li>A two-layer Q-Former with eight attention heads used 12 learned queries to compress those representations into 12 continuous vectors. These vectors form a soft prompt, or learned prefix, for the language model.</li>
-  </ol>
-  <p>I projected each vector to 3,584 dimensions for Qwen and inserted the prefix after its three-token system header. For Llama, the projection width was 4,096, and the prefix followed the beginning-of-sequence token.</p>
-  <h3>The change in T4</h3>
-  <p>T4 adds a fixed bias to each unmasked cross-attention score in the Q-Former. For headers, relevance is the cosine similarity between the label and the question. For cells, I averaged the cell’s own similarity with the mean similarity of its linked headers. Unlinked cells use only their own similarity.</p>
-  <code class="formula">biasᵢ = 6 × (rᵢ − mean(r))</code>
-  <p>The same bias applies across attention heads, queries and layers. It adds no trainable parameters.</p>
-  <h3>Training and scoring</h3>
-  <p>I trained each configuration for two epochs on all 7,417 training questions from 2,519 tables. The 540 development tables were disjoint from training. I evaluated all four final checkpoints with greedy decoding on the same development questions.</p>
-  <p>The local scorer parses JSON, normalizes numbers and strings, and compares answers without regard to order. Duplicate counts matter. Invalid answers count as incorrect.</p>
+  <h2>How I ran the experiment</h2>
+  <p>I adapted the <a href="https://github.com/lila120/h2table">H²Table authors’ code</a> and trained each model once with a fixed summary and once with a question-guided summary. In each run, the model made two passes through 7,417 training questions about 2,519 tables.</p>
+  <p>I then asked each model the same 1,671 questions about 540 other tables from the HiTab development set. None of those tables appeared in training.</p>
+  <p>My scoring program checks answers against the reference answers. It treats equivalent number formats alike and ignores the order of items in a list. Repeated items still count. If the program can’t read an answer, it marks it wrong.</p>
   <details>
-    <summary>Training settings and checkpoint diagnostics</summary>
-    <p>Each run trained the graph branch, Q-Former, projector and rank-8 LoRA adapters on the query and value projections. I used AdamW with a learning rate of 10⁻⁵, 928 updates per epoch and 1,856 updates per run. Both models used their own chat templates, a 1,024-token training description budget and 4,096 evaluation tokens including generation.</p>
-    <div class="table-scroll" tabindex="0" role="region" aria-label="Full development results and training diagnostics"><table><thead><tr><th scope="col">Run</th><th scope="col">Correct</th><th scope="col">Invalid</th><th scope="col">Missing EOT</th><th scope="col">NLL, epochs 1 → 2</th><th scope="col">Peak GPU</th></tr></thead><tbody>
-<tr><th scope="row">Qwen · T2</th><td>1,200</td><td>0</td><td>0</td><td>0.4060 → 0.3330</td><td>21.40 GiB</td></tr>
-<tr><th scope="row">Qwen · T4</th><td>1,218</td><td>0</td><td>0</td><td>0.4085 → 0.3331</td><td>21.40 GiB</td></tr>
-<tr><th scope="row">Llama · T2</th><td>1,286</td><td>5</td><td>0</td><td>0.4404 → 0.3223</td><td>21.56 GiB</td></tr>
-<tr><th scope="row">Llama · T4</th><td>1,263</td><td>5</td><td>0</td><td>0.4386 → 0.3226</td><td>21.56 GiB</td></tr></tbody></table></div>
-    <p class="small">EOT is the end-of-turn token. Training negative log-likelihood (NLL) is per supervised token, so compare it within each model. Tokenizers differ. Llama training truncated 1,567 descriptions and preserved all targets. No Llama dev descriptions were truncated.</p>
+    <summary>How the model builds a summary</summary>
+    <p>Here, a summary is a short list of numbers the model can use to understand the table’s layout. It contains information about which headings go with each cell.</p>
+    <ol>
+      <li>I connected each cell to its row and column headings. A text model called RoBERTa turned each distinct label into a list of 1,024 numbers. I kept its weights fixed.</li>
+      <li>Two layers of the H²Table model passed information from cells to headings, between levels of headings and back to cells.</li>
+      <li>A component called a Q-Former compressed that information into 12 vectors, or lists of numbers. It used two layers, eight attention heads and 12 learned queries. I placed these vectors before the input text so the language model could use them. Together they form what researchers call a learned prefix.</li>
+    </ol>
+    <p>For Qwen, each vector had 3,584 values after conversion. I placed them after the three tokens that introduce the system message. For Llama, each had 4,096 values and followed the token that starts the input.</p>
+    <h3>How I used the question</h3>
+    <p>For the question-guided summary, I scored how closely each heading matched the question in meaning. I used cosine similarity, a measure of how closely two vectors point in the same direction. For each cell, I averaged its own score with the average score of its headings. For a cell without headings, I used only the cell’s score.</p>
+    <p>I gave extra weight to scores above the average and less weight to those below it. The adjustment was the same for every attention head, query and layer of the Q-Former.</p>
+    <code class="formula">adjustment = 6 × (relevance − average relevance)</code>
+    <p>I added this amount to each available cross-attention score. This changed what the model focused on without adding any new weights to train.</p>
+  </details>
+  <details>
+    <summary>Training settings and detailed scores</summary>
+    <p>I trained the part that connects cells to headings, the Q-Former, the layer that converts the vectors and small rank-8 LoRA adapters on the language model’s query and value projections. I used the AdamW optimizer with a learning rate of 10⁻⁵. Each run took 928 updates per pass and 1,856 in total.</p>
+    <p>I used each model’s own chat format. During training I allowed 1,024 tokens for the table description. During evaluation I allowed 4,096 tokens for the input and answer together. At each step the model chose the most likely next token.</p>
+    <div class="table-scroll" tabindex="0" role="region" aria-label="Detailed scores and memory use for each model and summary"><table><thead><tr><th scope="col">Run</th><th scope="col">Correct</th><th scope="col">Unreadable answers</th><th scope="col">Missing end marker</th><th scope="col">Training loss, first → second pass</th><th scope="col">Peak GPU memory</th></tr></thead><tbody>
+<tr><th scope="row">Qwen · Fixed summary</th><td>1,200</td><td>0</td><td>0</td><td>0.4060 → 0.3330</td><td>21.40 GiB</td></tr>
+<tr><th scope="row">Qwen · Question-guided summary</th><td>1,218</td><td>0</td><td>0</td><td>0.4085 → 0.3331</td><td>21.40 GiB</td></tr>
+<tr><th scope="row">Llama · Fixed summary</th><td>1,286</td><td>5</td><td>0</td><td>0.4404 → 0.3223</td><td>21.56 GiB</td></tr>
+<tr><th scope="row">Llama · Question-guided summary</th><td>1,263</td><td>5</td><td>0</td><td>0.4386 → 0.3226</td><td>21.56 GiB</td></tr></tbody></table></div>
+    <p class="small">The end marker tells the model when to stop. Training loss measures how hard the model found it to predict the next answer token. Lower is better within a model. The models split text differently, so their losses are hard to compare directly. I shortened 1,567 table descriptions during Llama training and kept all the answers intact. Every Llama development description fit in full.</p>
   </details>
 </section>
-<section id="pilots" class="report-section"><h2>Earlier experiments with Llama</h2><p>These pilots used Llama 3.1 8B Instruct. I evaluated Qwen only in the full T2 and T4 comparison.</p><h3>Textual hierarchy ablations</h3><p>Before training the graph encoder, I investigated whether simply serializing header paths helps a frozen LLM. The 100-question pilot used 65 dev tables. Correct annotated hierarchy paths did not consistently help, and compact correct/shuffled paths tied, suggesting caution when attributing results to structural relationships.</p><div class="table-scroll" tabindex="0" role="region" aria-label="Prompt comparison on 100 dev questions"><table><thead><tr><th scope="col">Representation</th><th scope="col">User prompt v2</th><th scope="col">Explicit system prompt</th></tr></thead><tbody><tr><th scope="row">Grid</th><td class="numeric">60%</td><td class="numeric">61%</td></tr><tr><th scope="row">Heuristic paths</th><td class="numeric">51%</td><td class="numeric">—</td></tr><tr><th scope="row">Oracle paths</th><td class="numeric">49%</td><td class="numeric">53%</td></tr><tr><th scope="row">B4 · shuffled full paths</th><td class="numeric">54%</td><td class="numeric">52%</td></tr><tr><th scope="row">B3 · compact paths</th><td class="numeric">58%</td><td class="numeric">54%</td></tr><tr><th scope="row">B3S · shuffled compact paths</th><td class="numeric">58%</td><td class="numeric">54%</td></tr></tbody></table></div>
-<h3>Learned structural prefix pilot</h3><p>A separate supervised pilot used 512 train and 128 validation examples drawn from the training split, one question per table. Its population differs from full dev evaluation.</p><div class="table-scroll" tabindex="0" role="region" aria-label="Supervised pilot on 128 validation questions"><table><thead><tr><th scope="col">Arm</th><th scope="col">Correct</th><th scope="col">Accuracy</th></tr></thead><tbody><tr><th scope="row">Zero-shot · grid</th><td class="numeric">65 / 128</td><td class="numeric">50.78%</td></tr><tr><th scope="row">T0 · grid + LoRA</th><td class="numeric">60 / 128</td><td class="numeric">46.88%</td></tr><tr><th scope="row">T1 · shared learned prefix</th><td class="numeric">67 / 128</td><td class="numeric">52.34%</td></tr><tr><th scope="row">T2 · aligned graph prefix</th><td class="numeric">79 / 128</td><td class="numeric">61.72%</td></tr><tr><th scope="row">T3 · shuffled incidence prefix</th><td class="numeric">84 / 128</td><td class="numeric">65.63%</td></tr><tr><th scope="row">T4 · question-biased prefix</th><td class="numeric">79 / 128</td><td class="numeric">61.72%</td></tr></tbody></table></div>
-<p>T2 beat the shared prefix T1 by 9.38 pp. T3 scored higher than T2 even after shuffling cell-to-header links, though that difference was inconclusive. The gain over T1 alone leaves the role of correct links unresolved.</p><h3>Mechanism probes</h3><ul><li>With the T2 checkpoint fixed, the native prefix scored 78/128, the shuffled graph 79/128 and an unrelated graph 77/128.</li><li>Replacing the prefix with its training mean gave 78/128. Removing it gave 68/128 and also shifted token positions.</li><li>T4 scored 79/128 with the original question bias, 80/128 with a different question’s bias and 79/128 with the bias disabled.</li></ul><p>These controls suggest that learned prefixes can be useful without demonstrating reliance on the correct graph or specific question bias. The T2 replay differed by one correct answer from the saved evaluation. I compared each intervention against its same-run replay.</p></section>
+
+<section id="pilots" class="report-section">
+  <h2>What I tried first with Llama</h2>
+  <p>Before comparing the two models, I ran smaller experiments with Llama 3.1 8B Instruct. I wanted to know whether the model actually used the links between headings and values. Shuffling those links sometimes worked just as well, so that question is still open.</p>
+  <details>
+    <summary>Does writing out the headings help?</summary>
+    <p>I tried 100 questions about 65 tables without training the model. For some versions, I wrote out each cell’s headings in order, like “League → Goals”. I also tried shorter lists and shuffled which lists went with which cells.</p>
+    <p>One version gave instructions in the user’s message. The other gave the model a system instruction to use the heading levels. The percentages are the share of answers it got right.</p>
+    <div class="table-scroll" tabindex="0" role="region" aria-label="How instructions and headings affected 100 answers"><table><thead><tr><th scope="col">What Llama saw</th><th scope="col">User instructions</th><th scope="col">System instructions about headings</th></tr></thead><tbody><tr><th scope="row">Table alone</th><td class="numeric">60%</td><td class="numeric">61%</td></tr>
+<tr><th scope="row">Headings inferred from the layout</th><td class="numeric">51%</td><td class="numeric">—</td></tr>
+<tr><th scope="row">Headings supplied by the dataset</th><td class="numeric">49%</td><td class="numeric">53%</td></tr>
+<tr><th scope="row">Full heading lists, shuffled</th><td class="numeric">54%</td><td class="numeric">52%</td></tr>
+<tr><th scope="row">Short heading lists</th><td class="numeric">58%</td><td class="numeric">54%</td></tr>
+<tr><th scope="row">Short heading lists, shuffled</th><td class="numeric">58%</td><td class="numeric">54%</td></tr></tbody></table></div>
+
+    <p>The two short versions tied under both instructions, even after shuffling. A dash means there was no recorded score for that combination.</p>
+  </details>
+  <details>
+    <summary>What changed after training?</summary>
+    <p>For this experiment I used 512 training examples and checked the answers on 128 others, one question per table. Both groups came from the training portion of HiTab, so these scores cover different questions from the main comparison.</p>
+    <div class="table-scroll" tabindex="0" role="region" aria-label="Scores on 128 questions after training"><table><thead><tr><th scope="col">What Llama saw</th><th scope="col">Correct</th><th scope="col">Accuracy</th></tr></thead><tbody><tr><th scope="row">Table alone, before training</th><td class="numeric">65 / 128</td><td class="numeric">50.78%</td></tr>
+<tr><th scope="row">Table alone, after fine-tuning</th><td class="numeric">60 / 128</td><td class="numeric">46.88%</td></tr>
+<tr><th scope="row">One learned summary shared by all tables</th><td class="numeric">67 / 128</td><td class="numeric">52.34%</td></tr>
+<tr><th scope="row">Fixed summary for each table</th><td class="numeric">79 / 128</td><td class="numeric">61.72%</td></tr>
+<tr><th scope="row">Summary with shuffled cell-to-heading links</th><td class="numeric">84 / 128</td><td class="numeric">65.63%</td></tr>
+<tr><th scope="row">Question-guided summary</th><td class="numeric">79 / 128</td><td class="numeric">61.72%</td></tr></tbody></table></div>
+
+    <p>Giving each table its own fixed summary improved accuracy by 9.38 percentage points over using one shared summary for every table. Shuffling which headings belonged to each cell scored even higher, but the difference was too uncertain to draw a conclusion.</p>
+  </details>
+  <details>
+    <summary>Did Llama use the right table and question?</summary>
+    <p>I kept the trained model unchanged and swapped the information I gave it. All scores below are out of 128 questions.</p>
+    <ul>
+      <li>With a fixed summary, Llama got 78 right. It got 79 with shuffled links and 77 with links from an unrelated table.</li>
+      <li>Using an average summary from training gave 78 correct answers. Removing the summary gave 68, but that also shifted the position of the remaining text.</li>
+      <li>With a question-guided summary, Llama got 79 right. It got 80 when a different question guided the summary and 79 when I turned off the guidance.</li>
+    </ul>
+    <p>When I repeated the fixed-summary run, it scored one answer lower than the saved result. I used the repeat score of 78 as the starting point for these checks.</p>
+  </details>
+</section>
+
 
 <section class="report-section" id="limitations">
-  <h2>What the results establish</h2>
-  <p>The question bias had different effects in these two model setups. The paired interval for that difference excludes zero. A reliable gain for Qwen alone is still an open question.</p>
+  <h2>What I learned</h2>
+  <p>Letting the question guide the summary helped Qwen on these tables and hurt Llama. I’d repeat the training runs before recommending this change for Qwen.</p>
   <ul>
-    <li>I trained each configuration once. The intervals capture variation across development tables for fixed checkpoints. Repeating training with different seeds could change the estimates.</li>
-    <li>Tokenization, chat formatting, prefix placement and projection width all vary between models. This comparison cannot identify which difference explains the result.</li>
-    <li>The development set informed earlier pilot decisions. I have not evaluated the test split. The local scoring rules limit comparisons with published benchmark scores.</li>
-    <li>The full runs compare T2 and T4 only. They leave open whether accurate cell-to-header links are necessary for either model.</li>
+    <li>I trained each version once. The models also handle text and summaries differently, so I can’t yet tell why the results went in opposite directions.</li>
+    <li>I used the development set to make some early design choices. I haven’t evaluated the separate test set. My scoring rules may also differ from those in other studies.</li>
+    <li>The main experiment compared only the two ways of summarizing a table. It leaves open how much either model depends on matching each cell to the right headings.</li>
   </ul>
   <h3>Sources and data</h3>
-  <p>I adapted the <a href="https://github.com/lila120/h2table">H²Table implementation</a> for the <a href="https://github.com/microsoft/HiTab">HiTab dataset</a>. I added the T4 bias for this study. The <a href="https://github.com/Vaibhav-Ramola/h2table-research">research repository</a> documents the original Llama study.</p>
-  <p>The download contains aggregate results for the two models, their paired interaction and the earlier Llama pilots. Reproducing the interaction interval requires paired outcomes by table across all four checkpoints. The aggregate scores alone are insufficient.</p>
+  <p>I built on <a href="https://aclanthology.org/2026.emnlp-main.325/">H²Table</a> by Jia Ling and colleagues and used the <a href="https://github.com/microsoft/HiTab">HiTab dataset</a>. You can find my code and results for both models in the <a href="https://github.com/Vaibhav-Ramola/h2table-research">research repository</a>.</p>
+  <p>The CSV includes scores for both models, the changes in accuracy and the earlier Llama experiments. Recalculating the confidence intervals would also require the results for each table from all four runs.</p>
   <a class="btn" href="hitab-results.csv" download>Download results CSV ↓</a>
 </section>
+
 </main><footer class="wrap footer"><span>© <span id="year">2026</span> Vaibhav Ramola</span><a href="index.html#research">Return to portfolio ↑</a></footer>
 <script>(()=>{const root=document.documentElement,button=document.getElementById('theme');function set(t){root.dataset.theme=t;button.textContent=t==='dark'?'☀':'☾';button.setAttribute('aria-label','Switch to '+(t==='dark'?'light':'dark')+' theme');document.querySelector('meta[name=theme-color]').content=t==='dark'?'#11151e':'#f5f5ed'}set(root.dataset.theme);button.addEventListener('click',()=>{const t=root.dataset.theme==='dark'?'light':'dark';set(t);try{localStorage.setItem('vr-theme',t)}catch{}});document.getElementById('year').textContent=new Date().getFullYear()})();</script></body></html>
